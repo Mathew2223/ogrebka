@@ -289,6 +289,15 @@
         position: relative;
         justify-self: center;
       }
+      .stake-cap {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: -34px;
+        white-space: nowrap;
+        color: #c6d6e8;
+        font-size: 14px;
+      }
       @media (prefers-reduced-motion: reduce) {
         .snow {
           animation: none;
@@ -645,7 +654,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta name="theme-color" content="#0b2a4a" />
     <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"LocalBusiness","name":"Снегу-Нет43","description":"Уборка снега вручную и очистка крыш. Вахруши, Слободской, Киров.","telephone":"+79127063203","priceRange":"от 600 ₽","areaServed":["Вахруши","Слободской","Слободской район","Киров"],"openingHours":"Mo-Su 00:00-24:00","address":{"@type":"PostalAddress","addressRegion":"Кировская область","addressCountry":"RU"}}
+{"@context":"https://schema.org","@type":"LocalBusiness","name":"Снегу-Нет43","description":"Уборка снега вручную и очистка крыш. Вахруши, Слободской, Киров.","telephone":"+79127063203","priceRange":"от 500 ₽","areaServed":["Вахруши","Слободской","Слободской район","Киров"],"openingHours":"Mo-Su 00:00-24:00","address":{"@type":"PostalAddress","addressRegion":"Кировская область","addressCountry":"RU"}}
 </script>
 </head>
   <body>
@@ -690,6 +699,7 @@
               ><span style="top: 290px">20</span>
               <div class="snow"></div>
             </div>
+            <div class="stake-cap">высота снега, см</div>
           </div>
         </div>
       </section>
@@ -727,15 +737,15 @@
         <div class="wrap">
           <h2>Узнайте примерную цену</h2>
           <p class="lead">
-            Считаем по площади и высоте снега: при лёгком снеге (до 10 см) уборка вручную от 600 руб. за 50 м². Точную стоимость назовём после уточнения объёма снега и подъезда.
+            Считаем по площади и высоте снега: при лёгком снеге (до 10 см) уборка вручную от 500 руб. за 10 м², при снеге 30–100 см от 1 500 руб. Точную стоимость назовём после уточнения объёма снега и подъезда.
           </p>
           <div class="calc-box">
             <div>
               <div class="field">
                 <label for="svc">Услуга</label>
                 <select id="svc">
-                  <option value="24">Уборка снега вручную (дворы, дорожки)</option>
-                  <option value="120">Очистка крыши и сосулек (за м² кровли)</option>
+                  <option value="10" data-min="500">Уборка снега вручную (дворы, дорожки)</option>
+                  <option value="40" data-min="1500">Очистка крыши и сосулек (за м² кровли)</option>
                 </select>
               </div>
               <div class="field">
@@ -748,20 +758,20 @@
               <div class="field">
                 <label for="depth">Высота снега</label>
                 <select id="depth">
-                  <option value="0.5" data-s="до 10 см" selected>Лёгкий снег, до 10 см</option>
-                  <option value="1" data-s="10–30 см">Средний, 10–30 см</option>
-                  <option value="2" data-s="30–100 см">Много снега, 30–100 см</option>
-                  <option value="3" data-s="100 см и более">Сугробы, 100 см и более</option>
+                  <option value="1" data-s="до 10 см" selected>Лёгкий снег, до 10 см</option>
+                  <option value="2" data-s="10–30 см">Средний, 10–30 см</option>
+                  <option value="3" data-s="30–100 см">Много снега, 30–100 см</option>
+                  <option value="5" data-s="100 см и более">Сугробы, 100 см и более</option>
                 </select>
               </div>
               <div class="field">
-                <label for="area">Площадь территории <span class="area-val" id="areaVal">500 м²</span></label>
-                <input type="range" id="area" min="50" max="2000" step="10" value="500" />
+                <label for="area">Площадь территории <span class="area-val" id="areaVal">100 м²</span></label>
+                <input type="range" id="area" min="10" max="2000" step="10" value="100" />
               </div>
             </div>
             <div class="result">
               <small>Примерная стоимость</small>
-              <div class="price" id="price">от 6 000 руб.</div>
+              <div class="price" id="price">от 1 000 руб.</div>
               <div class="note" id="cnote"></div>
               <button class="btn" type="button" id="calcSend">
                 <i class="fa-solid fa-paper-plane"></i>Заказать по этой цене
@@ -807,6 +817,15 @@
                 </p></span
               >
             </div>
+            <div>
+              <i class="fa-solid fa-clock"></i>
+              <span
+                ><h3>Работаем 24/7</h3>
+                <p>
+                  В снегопад выезжаем рано утром и в выходные, чтобы к утру у
+                  вас было чисто и безопасно.
+                </p></span
+              >
             </div>
           </div>
         </div>
@@ -841,17 +860,17 @@
               <p>Дворы, парковки, входные группы зданий, управляющие компании и ТСЖ.</p>
             </div>
             <div class="zone">
-              <span class="t">Подача 40–60 минут · выезд +200–300 руб.</span>
+              <span class="t">Подача 40–60 минут · выезд +150–200 руб.</span>
               <h3>Посёлки по пути в Киров</h3>
-              <p>Денисовы, Зониха (+200), Шихово, Бобино, Порошино (+300).</p>
+              <p>Денисовы, Зониха (+150), Шихово, Бобино, Порошино (+200).</p>
             </div>
             <div class="zone">
-              <span class="t">Подача от 60 минут · выезд +800 руб.</span>
+              <span class="t">Подача от 60 минут · выезд +600 руб.</span>
               <h3>Совье</h3>
               <p>Дальний выезд: лучше договориться заранее, чтобы заехать за один рейс.</p>
             </div>
             <div class="zone">
-              <span class="t">По графику · выезд +500 руб.</span>
+              <span class="t">По графику · выезд +400 руб.</span>
               <h3>Киров</h3>
               <p>Объекты большой площади или абонентское обслуживание.</p>
             </div>
@@ -879,6 +898,10 @@
               <li>
                 <i class="fa-solid fa-location-dot"></i>Вахруши • Слободской •
                 Киров, Кировская область
+              </li>
+              <li>
+                <i class="fa-regular fa-clock"></i>Круглосуточно в сезон
+                снегопадов
               </li>
             </ul>
           </div>
@@ -996,21 +1019,21 @@
         //   Ключ не секретный, его можно держать в открытом коде.
         // useApi: true только если сайт лежит на Vercel и там есть api/send.js (Telegram / ВКонтакте / СМС).
         //   На GitHub Pages оставьте false.
-        var CONFIG = { web3formsKey: "47879e09-65e1-4a91-a657-626ddea3982f", useApi: false };
+        var CONFIG = { web3formsKey: "", useApi: false };
         var ZONES = [
           // x, y — положение на карте (в пикселях скриншота Яндекс Карт), lp — где подпись: t/b/l/r
           { id: "vah", n: "Вахруши", x: 1383, y: 998, fee: 0, t: "подача 30–40 мин", home: 1, lp: "b" },
           { id: "slo", n: "Слободской", x: 1830, y: 715, fee: 100, t: "подача 30–40 мин", home: 1, lp: "t" },
           { id: "stu", n: "Стулово", x: 1706, y: 778, fee: 100, t: "подача 30–40 мин", home: 1, lp: "l" },
           { id: "mkh", n: "Межколхозстрой", x: 1762, y: 973, fee: 100, t: "подача 30–40 мин", home: 1, lp: "b" },
-          { id: "den", n: "Денисовы", x: 1755, y: 537, fee: 200, t: "подача 40–50 мин", lp: "l" },
-          { id: "zon", n: "Зониха", x: 953, y: 1158, fee: 200, t: "подача 40–50 мин", lp: "t" },
-          { id: "shi", n: "Шихово", x: 838, y: 1245, fee: 300, t: "подача 40–60 мин", lp: "b" },
-          { id: "bob", n: "Бобино", x: 626, y: 875, fee: 300, t: "подача 40–60 мин", lp: "l" },
-          { id: "por", n: "Порошино", x: 743, y: 1388, fee: 300, t: "подача 40–60 мин", lp: "b" },
-          { id: "sov", n: "Совье", x: 1085, y: 230, fee: 800, t: "подача 60+ мин", lp: "b" },
-          { id: "kir", n: "Киров", x: 360, y: 1415, fee: 500, t: "по графику", kir: 1, lp: "b" },
-          { id: "oth", n: "Другое место", fee: 300, t: "цену уточним по звонку" },
+          { id: "den", n: "Денисовы", x: 1755, y: 537, fee: 150, t: "подача 40–50 мин", lp: "l" },
+          { id: "zon", n: "Зониха", x: 953, y: 1158, fee: 150, t: "подача 40–50 мин", lp: "t" },
+          { id: "shi", n: "Шихово", x: 838, y: 1245, fee: 200, t: "подача 40–60 мин", lp: "b" },
+          { id: "bob", n: "Бобино", x: 626, y: 875, fee: 200, t: "подача 40–60 мин", lp: "l" },
+          { id: "por", n: "Порошино", x: 743, y: 1388, fee: 200, t: "подача 40–60 мин", lp: "b" },
+          { id: "sov", n: "Совье", x: 1085, y: 230, fee: 600, t: "подача 60+ мин", lp: "b" },
+          { id: "kir", n: "Киров", x: 360, y: 1415, fee: 400, t: "по графику", kir: 1, lp: "b" },
+          { id: "oth", n: "Другое место", fee: 200, t: "цену уточним по звонку" },
         ];
         var ROADS = [
           // главная трасса Киров — Вахруши — Слободской
@@ -1093,7 +1116,8 @@
         function calc() {
           var a = +area.value, rate = +svc.value, z = zone();
           var m = +depth.value;
-          var work = Math.round((Math.max(1200, Math.round((a * rate) / 50) * 50) * m) / 50) * 50;
+          var min = +svc.options[svc.selectedIndex].getAttribute("data-min");
+          var work = Math.round((Math.max(min, a * rate) * m) / 50) * 50;
           var p = work + z.fee;
           $("areaVal").textContent = fmt(a) + " м²";
           $("price").textContent = "от " + fmt(p) + " руб.";
