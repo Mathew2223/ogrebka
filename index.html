@@ -1096,6 +1096,12 @@
                 placeholder="Что убрать, примерная площадь, адрес"
               ></textarea>
             </div>
+            <div
+              class="h-captcha"
+              data-captcha="true"
+              style="margin-bottom: 12px"
+            ></div>
+            <div class="err" id="serr" role="alert"></div>
             <button class="btn" type="submit" id="submitBtn">
               <i class="fa-solid fa-paper-plane"></i>Отправить заявку
             </button>
@@ -1217,7 +1223,7 @@
         // formsubmitEmail: запасной вариант без ключа — formsubmit.co (укажите почту; при первой заявке на неё придёт письмо с кнопкой "Activate").
         var CONFIG = {
           web3formsKey: "47879e09-65e1-4a91-a657-626ddea3982f",
-          formsubmitEmail: "sitnikovmatvey2008@gmail.com",
+          formsubmitEmail: "",
           useApi: false,
         };
         var ZONES = [
@@ -1653,6 +1659,7 @@
                 name: data.name || "не указано",
                 phone: data.phone,
                 message: data.msg || "без комментария",
+                "h-captcha-response": data.captcha,
               }),
             }).then(function (r) {
               return r.json().then(function (d) {
@@ -1713,6 +1720,24 @@
           return run(0, []);
         }
 
+        // защита от спама и ботов
+        var openedAt = Date.now();
+        function spamReason(msg) {
+          if (/\d(?:[\s\-().+]*\d){9,}/.test(msg))
+            return "Уберите номер из комментария: укажите его только в поле «Телефон».";
+          if (/https?:|www\.|t\.me|wa\.me/i.test(msg))
+            return "Уберите ссылку из комментария.";
+          if (Date.now() - openedAt < 4000)
+            return "Слишком быстро. Подождите пару секунд и отправьте ещё раз.";
+          var last = 0;
+          try {
+            last = +localStorage.getItem("leadSentAt") || 0;
+          } catch (e) {}
+          if (Date.now() - last < 10 * 60 * 1000)
+            return "Заявка уже отправлена. Если нужно что-то добавить, позвоните нам.";
+          return "";
+        }
+
         $("leadForm").addEventListener("submit", function (e) {
           e.preventDefault();
           var ph = $("phone"),
@@ -1731,6 +1756,15 @@
           var name = $("name").value.trim();
           var msg = $("msg").value.trim();
           var btn = $("submitBtn");
+
+          var captcha = document.querySelector('[name="h-captcha-response"]');
+          var token = captcha ? captcha.value : "";
+          var reason =
+            spamReason(msg) ||
+            (token ? "" : "Отметьте «Я человек» над кнопкой.");
+          $("serr").textContent = reason;
+          $("serr").style.display = reason ? "block" : "none";
+          if (reason) return;
           var originalBtnText = btn.innerHTML;
 
           btn.disabled = true;
@@ -1742,8 +1776,12 @@
             phone: ph.value,
             msg: msg,
             website: $("website").value,
+            captcha: token,
           })
             .then(function () {
+              try {
+                localStorage.setItem("leadSentAt", Date.now());
+              } catch (e) {}
               $("leadForm").reset();
               openOk();
             })
@@ -1767,6 +1805,7 @@
             })
             .finally(function () {
               btn.disabled = false;
+              if (window.hcaptcha) window.hcaptcha.reset();
               btn.innerHTML = originalBtnText;
             });
         });
@@ -1781,5 +1820,6 @@
         $("yr").textContent = new Date().getFullYear();
       })();
     </script>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
   </body>
 </html>
